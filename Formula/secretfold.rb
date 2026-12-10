@@ -4,28 +4,28 @@
 class Secretfold < Formula
   desc "Encrypted vault for API keys, tokens and .env secrets"
   homepage "https://secretfold.com"
-  version "0.3.4"
+  version "0.3.5"
   license :cannot_represent
 
   on_macos do
     on_arm do
-      url "https://secretfold.com/download/v0.3.4/secretfold-aarch64-apple-darwin.tar.gz"
-      sha256 "ae1246f8fe354a951040709881dd7b37744b6c91155709d5ad92805bd8ec2ded"
+      url "https://secretfold.com/download/v0.3.5/secretfold-aarch64-apple-darwin.tar.gz"
+      sha256 "7c6734ccad4ffe3bfb36fc74160da062e7f9068bb3e9c9acfbd24b833cc24162"
     end
     on_intel do
-      url "https://secretfold.com/download/v0.3.4/secretfold-x86_64-apple-darwin.tar.gz"
-      sha256 "4e61630e9cbc099648416c0eeeb8ec8e5e63b921aa534c22b6177f0630fd09a5"
+      url "https://secretfold.com/download/v0.3.5/secretfold-x86_64-apple-darwin.tar.gz"
+      sha256 "f416d5c8df7a2f9c406dd8627245d0ed41a6d98f03aafab8a8a2408204106f0e"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://secretfold.com/download/v0.3.4/secretfold-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "e1a28a5e57747b5e5dddc01eff541929c1b380cc45679304b09826f3cb71eb1c"
+      url "https://secretfold.com/download/v0.3.5/secretfold-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "3cdc309148b7cd5aabe944da89a49267688349055e9c91a988c91047435a4c01"
     end
     on_intel do
-      url "https://secretfold.com/download/v0.3.4/secretfold-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "626cbf195d281781176db6335e68726cb67ee4d0045d1cc52a0d72e0919d4d85"
+      url "https://secretfold.com/download/v0.3.5/secretfold-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "2f4bb7527e4a41bb63eb7babfe2109cc4c3fe552075d4af7eb5ed06de7f8b023"
     end
   end
 
