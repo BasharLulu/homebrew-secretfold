@@ -4,33 +4,39 @@
 class Secretfold < Formula
   desc "Encrypted vault for API keys, tokens and .env secrets"
   homepage "https://secretfold.com"
-  version "0.3.5"
+  version "0.4.0"
   license :cannot_represent
 
   on_macos do
     on_arm do
-      url "https://secretfold.com/download/v0.3.5/secretfold-aarch64-apple-darwin.tar.gz"
-      sha256 "7c6734ccad4ffe3bfb36fc74160da062e7f9068bb3e9c9acfbd24b833cc24162"
+      url "https://secretfold.com/download/v0.4.0/secretfold-aarch64-apple-darwin.tar.gz"
+      sha256 "1c484b42bf45fd567305af2a10dce07f844186541f77cbfb842ceecb38823b19"
     end
     on_intel do
-      url "https://secretfold.com/download/v0.3.5/secretfold-x86_64-apple-darwin.tar.gz"
-      sha256 "f416d5c8df7a2f9c406dd8627245d0ed41a6d98f03aafab8a8a2408204106f0e"
+      url "https://secretfold.com/download/v0.4.0/secretfold-x86_64-apple-darwin.tar.gz"
+      sha256 "42d33712e6bc4ba347ecab349f4beee359e500a5c270a3a51fe51785c387c43f"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://secretfold.com/download/v0.3.5/secretfold-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "3cdc309148b7cd5aabe944da89a49267688349055e9c91a988c91047435a4c01"
+      url "https://secretfold.com/download/v0.4.0/secretfold-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "e33ac300b69ccd3009472a6a943784460ad8bf5e565fa374b3dd2157ca27366d"
     end
     on_intel do
-      url "https://secretfold.com/download/v0.3.5/secretfold-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "2f4bb7527e4a41bb63eb7babfe2109cc4c3fe552075d4af7eb5ed06de7f8b023"
+      url "https://secretfold.com/download/v0.4.0/secretfold-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "ae7549c827f46277815ece5665ddd0f14bcceea4e5e49fb18fbb4e682a661cf4"
     end
   end
 
   def install
-    bin.install "secretfold"
+    if File.exist?("SecretfoldCLI.app/Contents/MacOS/secretfold")
+      libexec.install "SecretfoldCLI.app"
+      bin.install_symlink libexec/"SecretfoldCLI.app/Contents/MacOS/secretfold" => "secretfold"
+    else
+      bin.install "secretfold"
+    end
+    generate_completions_from_executable(bin/"secretfold", "completions")
   end
 
   test do
